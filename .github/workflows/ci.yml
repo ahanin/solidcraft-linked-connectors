@@ -1,0 +1,75 @@
+# Builds, checks and tests the plugin on every push and pull request. A pushed tag such as v0.1.0
+# also publishes a GitHub release with the package, which SolidCraft installs and offers as an update.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  PLUGIN_ID: ahanin-linked-connectors
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        # the oldest supported SolidCraft (plugin.json's min_host_version) and a recent one
+        solidcraft: ["0.70.0", "0.79.0"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-tools@1.263.0
+      - name: Build
+        run: ./build.sh
+      - name: Get solidcraft-cli
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ matrix.solidcraft }}
+        run: |
+          name="solidcraft-cli-$VERSION-linux-x86_64"
+          gh release download "v$VERSION" --repo tangency-labs/solidcraft --pattern "$name.tar.gz"
+          mkdir -p "$RUNNER_TEMP/cli"
+          tar -xzf "$name.tar.gz" --strip-components=1 -C "$RUNNER_TEMP/cli"
+          rm "$name.tar.gz"
+          echo "$RUNNER_TEMP/cli" >> "$GITHUB_PATH"
+      - run: solidcraft-cli plugin check "$PLUGIN_ID.zip"
+      - run: solidcraft-cli plugin test "$PLUGIN_ID" --require-cases
+      - run: python3 e2e/run_e2e.py "$RUNNER_TEMP/e2e"
+      - uses: actions/upload-artifact@v4
+        if: matrix.solidcraft == '0.79.0'
+        with:
+          name: package
+          path: ${{ env.PLUGIN_ID }}.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+      - name: Check the tag, the manifests and the repository agree
+        run: |
+          v=$(jq -r .version "$PLUGIN_ID/plugin.json")
+          [ "$GITHUB_REF_NAME" = "v$v" ] || { echo "::error::tag $GITHUB_REF_NAME, plugin.json $v"; exit 1; }
+          [ "$(jq -r .version solidcraft-workshop.json)" = "$v" ] || { echo "::error::solidcraft-workshop.json has another version"; exit 1; }
+          [ "$(jq -r .updates.github "$PLUGIN_ID/plugin.json")" = "$GITHUB_REPOSITORY" ] || { echo "::error::plugin.json's updates.github is not $GITHUB_REPOSITORY"; exit 1; }
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '/^## /{p=($2==v);next} p' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" "$PLUGIN_ID.zip" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md

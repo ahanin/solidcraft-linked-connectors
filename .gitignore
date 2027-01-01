@@ -1,0 +1,10 @@
+# Build output
+target/
+/dist/
+/ahanin-linked-connectors.zip
+/ahanin-linked-connectors/*.wasm
+__pycache__/
+.DS_Store
+
+# Real project data used for local tests: never published
+/private/

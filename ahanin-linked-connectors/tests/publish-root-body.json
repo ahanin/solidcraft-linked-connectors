@@ -1,0 +1,11 @@
+{
+  "entry": "publish",
+  "design": "example.sc",
+  "expect": {
+    "reply": {
+      "result": {
+        "mode": "publish"
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "ahanin-linked-connectors",
+  "name": "Linked Connectors",
+  "version": "0.1.0",
+  "description": "Keeps joint origins and shared parameters in an assembly in line with the connector table of a linked design. Matches by stable id, lists the joints it touches, and never deletes what it didn't make. By Alexey Hanin.",
+  "min_host_version": "0.70.0",
+  "updates": {
+    "github": "ahanin/solidcraft-linked-connectors"
+  },
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "linked-connectors.wasm",
+    "commands": [
+      "component.list",
+      "component.metadata",
+      "document.inspect",
+      "document.metadata.set",
+      "model.faces",
+      "joint.list",
+      "joint.inspect",
+      "joint.origin",
+      "joint.as_built",
+      "joint.edit",
+      "joint.delete",
+      "parameters.list",
+      "parameters.add",
+      "parameters.change"
+    ],
+    "entries": [
+      {
+        "name": "check",
+        "title": "Check linked connectors",
+        "description": "Shows what Sync would change in this design. Changes nothing.",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "source": {
+              "type": "string",
+              "title": "Linked source",
+              "description": "Name or id of the linked component that carries the connector table (empty: the one that does)",
+              "default": ""
+            },
+            "occurrence": {
+              "type": "integer",
+              "title": "Placement",
+              "description": "Occurrence id of the source when it is placed more than once (empty: its first placement)"
+            },
+            "import": {
+              "type": "string",
+              "title": "Import parameters",
+              "default": "",
+              "description": "Preview another import list (empty: this host's list)"
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Assemble"
+          }
+        ]
+      },
+      {
+        "name": "sync",
+        "title": "Sync linked connectors",
+        "description": "Creates, renames and re-points joint origins, and updates imported parameters, to match the linked designs.",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "source": {
+              "type": "string",
+              "title": "Linked source",
+              "description": "Name or id of the linked component that carries the connector table (empty: the one that does)",
+              "default": ""
+            },
+            "occurrence": {
+              "type": "integer",
+              "title": "Placement",
+              "description": "Occurrence id of the source when it is placed more than once (empty: its first placement)"
+            },
+            "import": {
+              "type": "string",
+              "title": "Import parameters",
+              "default": "",
+              "description": "Shared parameters this host imports, e.g. eye_w (empty: keep this host's list, none at first; 'none': clear it)"
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Assemble"
+          }
+        ]
+      },
+      {
+        "name": "publish",
+        "title": "Publish connectors",
+        "description": "Run in the source design: refreshes its connector table from its geometry and parameters.",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "parameters": {
+              "type": "string",
+              "title": "Shared parameters",
+              "description": "Names of this design's parameters to share, e.g. eye_w, eye_y (empty: the ones the table shares now)",
+              "default": ""
+            },
+            "date": {
+              "type": "string",
+              "title": "Date",
+              "description": "Date written into the table when it changes (YYYY-MM-DD; empty: unchanged)",
+              "default": ""
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Assemble"
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "fuel": 20000000000,
+      "memory_mib": 64,
+      "deadline_ms": 30000,
+      "host_calls": 256
+    }
+  }
+}

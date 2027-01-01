@@ -1,0 +1,45 @@
+{
+  "entry": "check",
+  "design": "demo_host.sc",
+  "expect": {
+    "reply": {
+      "result": {
+        "mode": "check",
+        "in_sync": false,
+        "actions": [
+          {
+            "do": "create",
+            "name": "EYE_UPPER_R",
+            "source": "Frame"
+          },
+          {
+            "do": "create",
+            "name": "EYE_UPPER_L",
+            "source": "Frame"
+          },
+          {
+            "do": "create",
+            "name": "EYE_LOWER_R",
+            "source": "Frame"
+          },
+          {
+            "do": "create",
+            "name": "MID",
+            "source": "Frame"
+          },
+          {
+            "do": "create",
+            "name": "CLAMP",
+            "source": "Frame"
+          },
+          {
+            "do": "create",
+            "name": "SIDE_HOLE",
+            "source": "Frame"
+          }
+        ],
+        "issues": []
+      }
+    }
+  }
+}

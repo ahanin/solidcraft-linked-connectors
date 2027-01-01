@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "ahanin-linked-connectors",
+  "name": "Linked Connectors",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "MIT",
+  "min_app_version": "0.70.0",
+  "summary": "Keep joint origins and shared parameters in an assembly in line with the designs it links.",
+  "description": "README.md",
+  "category": "productivity",
+  "tags": [
+    "assembly",
+    "joints",
+    "linked-designs",
+    "parameters"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "ahanin-linked-connectors.zip",
+      "role": "package"
+    },
+    {
+      "path": "docs/cover.png",
+      "role": "image"
+    }
+  ]
+}

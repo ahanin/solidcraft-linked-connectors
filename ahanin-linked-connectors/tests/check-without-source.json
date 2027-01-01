@@ -1,0 +1,7 @@
+{
+  "entry": "check",
+  "expect": {
+    "error": "invalid_input",
+    "message": "no linked component carries a connector table"
+  }
+}

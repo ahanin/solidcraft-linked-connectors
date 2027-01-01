@@ -1,0 +1,19 @@
+{
+  "commands": [
+    {"command": "solid.box", "params": {"length": 80, "width": 40, "height": 6, "corner": [0, 0, 0], "operation": "new", "body_name": "Plate"}},
+    {"command": "solid.cylinder", "params": {"radius": 3, "height": 8, "base": [10, 20, -1], "axis": [0, 0, 1], "operation": "cut", "targets": ["Plate"]}},
+    {"command": "solid.cylinder", "params": {"radius": 3, "height": 8, "base": [70, 20, -1], "axis": [0, 0, 1], "operation": "cut", "targets": ["Plate"]}},
+    {"command": "document.metadata.set", "params": {
+      "key": "io.github.ahanin.linked-connectors",
+      "value": {
+        "schema": 1, "rev": 1, "design": "Plate", "units": "mm",
+        "connectors": [
+          {"id": "hole-left", "name": "HOLE_LEFT", "marker_body": "Plate", "attach": {"rule": "hole_axis"},
+           "nominal": {"origin": [10, 20, 6], "z": [0, 0, 1], "x": [1, 0, 0]}},
+          {"id": "hole-right", "name": "HOLE_RIGHT", "marker_body": "Plate", "attach": {"rule": "hole_axis"},
+           "nominal": {"origin": [70, 20, 6], "z": [0, 0, 1], "x": [-1, 0, 0]}}
+        ]
+      }
+    }}
+  ]
+}

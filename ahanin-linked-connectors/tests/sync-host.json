@@ -1,0 +1,56 @@
+{
+  "entry": "sync",
+  "design": "demo_host.sc",
+  "params": {
+    "import": "eye_w"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "mode": "sync",
+        "actions": [
+          {
+            "do": "create",
+            "name": "EYE_UPPER_R",
+            "source": "Frame"
+          },
+          {
+            "do": "create",
+            "name": "EYE_UPPER_L",
+            "source": "Frame"
+          },
+          {
+            "do": "create",
+            "name": "EYE_LOWER_R",
+            "source": "Frame"
+          },
+          {
+            "do": "create",
+            "name": "MID",
+            "source": "Frame"
+          },
+          {
+            "do": "create",
+            "name": "CLAMP",
+            "source": "Frame"
+          },
+          {
+            "do": "create",
+            "name": "SIDE_HOLE",
+            "source": "Frame"
+          }
+        ],
+        "issues": [],
+        "parameters": {
+          "actions": [
+            {
+              "do": "add",
+              "name": "eye_w",
+              "expression": "20 mm"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

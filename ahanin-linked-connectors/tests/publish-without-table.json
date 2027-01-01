@@ -1,0 +1,7 @@
+{
+  "entry": "publish",
+  "expect": {
+    "error": "invalid_input",
+    "message": "publish runs in the source"
+  }
+}

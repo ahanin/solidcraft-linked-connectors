@@ -1,0 +1,16 @@
+{
+  "entry": "publish",
+  "design": "demo_frame.sc",
+  "params": {
+    "parameters": "eye_w"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "mode": "publish",
+        "changed": true,
+        "rev": 2
+      }
+    }
+  }
+}
