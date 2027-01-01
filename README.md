@@ -4,7 +4,9 @@ A [SolidCraft](https://github.com/tangency-labs/solidcraft) plugin that keeps th
 
 ![Two demo parts whose holes carry connectors](docs/cover.png)
 
-SolidCraft does not carry joint origins or parameters across a link, so every assembly has to recreate them by hand and fix them whenever the linked design changes. With this plugin, the linked design (the *source*) keeps a table of its connectors, and each assembly (a *host*) builds its own origins from that table. When the source changes, one command brings the host up to date and re-attaches the joints that need it.
+SolidCraft does not carry named joint origins or parameters across a link, so every assembly has to recreate them by hand. Origins on a linked part follow simple changes, but not a connector that is added, renamed, removed or moved to another face, and copied parameters go stale.
+
+With this plugin, the linked design (the *source*) keeps a table of its connectors, and each assembly (a *host*) builds its own origins from that table. When the source changes, one command brings the host up to date and re-attaches the joints that need it.
 
 - **Matched by stable id.** Rename a connector and its origin is renamed; its joints stay.
 - **Shows the plan first.** *Check* lists every change and the joints it affects, and changes nothing.
